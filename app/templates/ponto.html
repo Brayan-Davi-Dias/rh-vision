@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Ponto{% endblock %}
+{% block conteudo %}
+<h1>Controle de ponto — {{ hoje }}</h1>
+<div class="card">
+  <h3>Registrar ponto</h3>
+  <form id="form-ponto">
+    <label>Funcionário</label>
+    <select name="funcionario_id">{% for f in funcionarios %}<option value="{{ f.id }}">{{ f.nome }}</option>{% endfor %}</select>
+    <label>Registro</label>
+    <select name="tipo">
+      <option value="entrada">Entrada</option>
+      <option value="saida_almoco">Saída para almoço</option>
+      <option value="retorno_almoco">Retorno do almoço</option>
+      <option value="saida">Saída</option>
+    </select>
+    <p id="form-msg" class="erro"></p>
+    <button class="btn" type="submit">Registrar agora</button>
+  </form>
+  <p><small>O horário é registrado na hora do clique. Não dá para registrar a saída de almoço antes da entrada.</small></p>
+</div>
+<div class="card">
+  <h3>Registros de hoje</h3>
+  <div class="tabela"><table>
+    <tr><th>Funcionário</th><th>Entrada</th><th>Saída almoço</th><th>Retorno</th><th>Saída</th></tr>
+    {% for r in registros %}
+    <tr><td>{{ r.funcionario }}</td><td>{{ r.entrada or '—' }}</td><td>{{ r.saida_almoco or '—' }}</td><td>{{ r.retorno_almoco or '—' }}</td><td>{{ r.saida or '—' }}</td></tr>
+    {% endfor %}
+  </table></div>
+</div>
+<script src="{{ url_for('static', filename='js/ponto.js') }}"></script>
+{% endblock %}

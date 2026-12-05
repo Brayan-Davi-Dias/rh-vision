@@ -43,8 +43,8 @@ const ferias = [
 ];
 function brl(v) { return 'R$ ' + Number(v).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
 function tabela(linhas, cols) {
-  return '<table><tr>' + cols.map(c => '<th>' + c + '</th>').join('') + '</tr>' +
-    linhas.map(l => '<tr>' + l.map(v => '<td>' + v + '</td>').join('') + '</tr>').join('') + '</table>';
+  return '<div class="tabela"><table><tr>' + cols.map(c => '<th>' + c + '</th>').join('') + '</tr>' +
+    linhas.map(l => '<tr>' + l.map(v => '<td>' + v + '</td>').join('') + '</tr>').join('') + '</table></div>';
 }
 document.querySelectorAll('[data-perfil]').forEach(b => b.addEventListener('click', () => {
   document.getElementById('tela-login').style.display = 'none';
