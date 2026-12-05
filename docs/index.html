@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RH Vision — Demonstração</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="banner">Demonstração visual — sem backend. Os dados são fictícios e ficam só no seu navegador.</div>
+<header class="topo">
+  <div><b style="font-size:22px">RH Vision</b><br><small>Gestão de pessoas, simples e organizada</small></div>
+  <nav id="menu" style="display:none">
+    <button data-aba="painel" class="ativo">Painel</button>
+    <button data-aba="funcionarios">Funcionários</button>
+    <button data-aba="departamentos">Departamentos</button>
+    <button data-aba="vagas">Vagas</button>
+    <button data-aba="ponto">Ponto e férias</button>
+    <button data-aba="folha">Folha</button>
+    <button id="btn-sair">Sair</button>
+  </nav>
+</header>
+<main class="container">
+  <section id="tela-login" class="card">
+    <h1>Entrar na demonstração</h1>
+    <p>Escolha um perfil — não precisa de senha, é só uma simulação.</p>
+    <div class="perfis">
+      <button data-perfil="Admin (RH) — Patrícia Almeida">Admin (RH)</button>
+      <button data-perfil="Gerente — Ricardo Souza">Gerente</button>
+      <button data-perfil="Funcionária — Camila Ferreira">Funcionária</button>
+    </div>
+    <p><small>O sistema real roda em Flask, com login, banco de dados e níveis de acesso. Esta página é só a parte visual.</small></p>
+  </section>
+  <section id="tela-app" style="display:none">
+    <h2 id="boas-vindas"></h2>
+    <div id="aba-painel">
+      <div class="grid" id="metricas"></div>
+      <div class="card"><h3>Funcionários por departamento</h3><div id="por-departamento"></div></div>
+      <div class="card"><h3>Vagas abertas</h3><div id="vagas-abertas"></div></div>
+    </div>
+    <div id="aba-funcionarios" style="display:none"><div class="card"><h3>Quadro de funcionários</h3><div id="lista-funcionarios"></div></div></div>
+    <div id="aba-departamentos" style="display:none"><div class="card"><h3>Departamentos</h3><div id="lista-departamentos"></div></div></div>
+    <div id="aba-vagas" style="display:none">
+      <div class="card"><h3>Vagas</h3><div id="lista-vagas"></div></div>
+      <div class="card"><h3>Candidatos</h3><div id="lista-candidatos"></div></div>
+    </div>
+    <div id="aba-ponto" style="display:none">
+      <div class="card"><h3>Ponto de hoje</h3><div id="lista-ponto"></div></div>
+      <div class="card"><h3>Férias</h3><div id="lista-ferias"></div></div>
+    </div>
+    <div id="aba-folha" style="display:none"><div class="card"><h3>Folha de pagamento (simples)</h3><div id="lista-folha"></div><p><small>Desconto de 11% (INSS fictício) e encargos de 28% são valores simplificados, só para demonstração.</small></p></div></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
