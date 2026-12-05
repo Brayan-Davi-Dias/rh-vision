@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Férias{% endblock %}
+{% block conteudo %}
+<h1>Férias</h1>
+<div class="card">
+  <h3>Solicitar férias</h3>
+  <form id="form-ferias">
+    <label>Funcionário</label>
+    <select name="funcionario_id">{% for f in funcionarios %}<option value="{{ f.id }}">{{ f.nome }}</option>{% endfor %}</select>
+    <label>Início</label><input name="data_inicio" type="date" required>
+    <label>Fim</label><input name="data_fim" type="date" required>
+    <label>Motivo</label><input name="motivo">
+    <p id="form-msg" class="erro"></p>
+    <button class="btn" type="submit">Enviar solicitação</button>
+  </form>
+  <p><small>A solicitação fica como pendente até um gerente ou o RH aprovar.</small></p>
+</div>
+<div class="card">
+  <h3>Solicitações</h3>
+  <table>
+    <tr><th>Funcionário</th><th>Início</th><th>Fim</th><th>Dias</th><th>Status</th><th>Motivo</th></tr>
+    {% for f in ferias %}
+    <tr><td>{{ f.funcionario }}</td><td>{{ f.data_inicio }}</td><td>{{ f.data_fim }}</td><td>{{ f.dias }}</td><td><span class="tag">{{ f.status }}</span></td><td>{{ f.motivo or '—' }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<script src="{{ url_for('static', filename='js/ferias.js') }}"></script>
+{% endblock %}

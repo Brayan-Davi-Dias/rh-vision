@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Departamentos{% endblock %}
+{% block conteudo %}
+<h1>Departamentos</h1>
+<div class="card">
+  <h3>Criar departamento</h3>
+  <form id="form-departamento">
+    <label>Nome</label><input name="nome" required>
+    <label>Responsável</label><input name="responsavel">
+    <label>Descrição</label><input name="descricao">
+    <p id="form-msg" class="erro"></p>
+    <button class="btn" type="submit">Criar</button>
+  </form>
+</div>
+<div class="card">
+  <table>
+    <tr><th>Departamento</th><th>Responsável</th><th>Descrição</th><th>Funcionários ativos</th></tr>
+    {% for d in departamentos %}
+    <tr><td>{{ d.nome }}</td><td>{{ d.responsavel or '—' }}</td><td>{{ d.descricao or '—' }}</td><td>{{ d.total_funcionarios }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<script src="{{ url_for('static', filename='js/departamentos.js') }}"></script>
+{% endblock %}

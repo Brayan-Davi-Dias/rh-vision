@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RH Vision — Entrar</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="login-wrap card">
+  <h1>RH Vision</h1>
+  <p>Faça login para continuar.</p>
+  <form id="login-form">
+    <label>ID de usuário</label>
+    <input id="login-id" type="text" placeholder="Ex.: admin" required autocomplete="off">
+    <label>Senha</label>
+    <input id="login-senha" type="password" required autocomplete="off">
+    <p id="login-erro" class="erro"></p>
+    <button class="btn" type="submit" style="width:100%">Entrar</button>
+  </form>
+  <p><small>Projeto fictício para estudo. Contas de demonstração no README.</small></p>
+  <p><small>Perfis: admin (RH) · gerente · funcionário</small></p>
+</div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

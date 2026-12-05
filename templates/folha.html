@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Folha de pagamento{% endblock %}
+{% block conteudo %}
+<h1>Folha de pagamento (simples)</h1>
+<div class="card">
+  <div class="grid">
+    <div class="metrica"><b>R$ {{ '%.2f'|format(total_bruto) }}</b>Total bruto (salários)</div>
+    <div class="metrica"><b>R$ {{ '%.2f'|format(total_liquido) }}</b>Total líquido</div>
+    <div class="metrica"><b>R$ {{ '%.2f'|format(custo_total) }}</b>Custo total estimado (+28% encargos)</div>
+  </div>
+  <p><small>Desconto de 11% (INSS fictício) e encargos de 28% são valores simplificados, só para demonstração. Não é cálculo oficial de folha.</small></p>
+</div>
+<div class="card">
+  <table>
+    <tr><th>Funcionário</th><th>Cargo</th><th>Departamento</th><th>Bruto</th><th>Desconto (11%)</th><th>Líquido</th></tr>
+    {% for f in folha %}
+    <tr><td>{{ f.nome }}</td><td>{{ f.cargo or '—' }}</td><td>{{ f.departamento or '—' }}</td><td>R$ {{ '%.2f'|format(f.salario) }}</td><td>R$ {{ '%.2f'|format(f.desconto) }}</td><td>R$ {{ '%.2f'|format(f.liquido) }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

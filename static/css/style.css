@@ -1,0 +1,13 @@
+*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#eef2f8;color:#1e293b}
+a{color:#1d4ed8}.topo{background:#0f2a5c;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.topo nav a{color:#fff;margin:0 8px;text-decoration:none}.topo nav a:hover{text-decoration:underline}
+.container{max-width:1000px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border-radius:10px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:16px}
+.btn{background:#1d4ed8;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:#1e40af}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.metrica{background:#dbeafe;border-radius:10px;padding:16px}.metrica b{font-size:24px;display:block;color:#0f2a5c}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #e5e5e5;text-align:left}
+input,select,textarea{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #ccc;border-radius:8px}
+.login-wrap{max-width:420px;margin:60px auto}.logo{font-size:28px;font-weight:bold}
+.tag{display:inline-block;background:#dbeafe;color:#0f2a5c;border-radius:20px;padding:2px 10px;font-size:12px}
+.erro{color:#b00020}.centro{text-align:center}

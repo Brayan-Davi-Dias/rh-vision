@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RH Vision — {% block titulo %}Painel{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topo">
+  <div><span class="logo">RH Vision</span><br><small>Gestão de pessoas, simples e organizada</small></div>
+  <nav>
+    <a href="/dashboard">Painel</a>
+    <a href="/funcionarios">Funcionários</a>
+    <a href="/departamentos">Departamentos</a>
+    <a href="/vagas">Vagas</a>
+    <a href="/ponto">Ponto</a>
+    <a href="/ferias">Férias</a>
+    <a href="/folha">Folha</a>
+    <a href="/" onclick="fetch('/api/logout',{method:'POST'})">Sair</a>
+  </nav>
+</header>
+<main class="container">{% block conteudo %}{% endblock %}</main>
+<script src="{{ url_for('static', filename='js/forms.js') }}"></script>
+</body>
+</html>
