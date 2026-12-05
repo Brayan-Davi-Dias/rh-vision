@@ -13,12 +13,12 @@
   </form>
 </div>
 <div class="card">
-  <table>
+  <div class="tabela"><table>
     <tr><th>Departamento</th><th>Responsável</th><th>Descrição</th><th>Funcionários ativos</th></tr>
     {% for d in departamentos %}
     <tr><td>{{ d.nome }}</td><td>{{ d.responsavel or '—' }}</td><td>{{ d.descricao or '—' }}</td><td>{{ d.total_funcionarios }}</td></tr>
     {% endfor %}
-  </table>
+  </table></div>
 </div>
 <script src="{{ url_for('static', filename='js/departamentos.js') }}"></script>
 {% endblock %}

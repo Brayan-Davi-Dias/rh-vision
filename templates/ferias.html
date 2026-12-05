@@ -17,12 +17,12 @@
 </div>
 <div class="card">
   <h3>Solicitações</h3>
-  <table>
+  <div class="tabela"><table>
     <tr><th>Funcionário</th><th>Início</th><th>Fim</th><th>Dias</th><th>Status</th><th>Motivo</th></tr>
     {% for f in ferias %}
     <tr><td>{{ f.funcionario }}</td><td>{{ f.data_inicio }}</td><td>{{ f.data_fim }}</td><td>{{ f.dias }}</td><td><span class="tag">{{ f.status }}</span></td><td>{{ f.motivo or '—' }}</td></tr>
     {% endfor %}
-  </table>
+  </table></div>
 </div>
 <script src="{{ url_for('static', filename='js/ferias.js') }}"></script>
 {% endblock %}

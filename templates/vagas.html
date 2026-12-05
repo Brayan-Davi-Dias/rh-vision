@@ -14,21 +14,21 @@
 </div>
 <div class="card">
   <h3>Vagas</h3>
-  <table>
+  <div class="tabela"><table>
     <tr><th>Vaga</th><th>Departamento</th><th>Salário</th><th>Candidatos</th><th>Status</th></tr>
     {% for v in vagas %}
     <tr><td>{{ v.titulo }}</td><td>{{ v.departamento or '—' }}</td><td>R$ {{ '%.2f'|format(v.salario or 0) }}</td><td>{{ v.total_candidatos }}</td><td><span class="tag">{{ v.status }}</span></td></tr>
     {% endfor %}
-  </table>
+  </table></div>
 </div>
 <div class="card">
   <h3>Candidatos</h3>
-  <table>
+  <div class="tabela"><table>
     <tr><th>Nome</th><th>Vaga</th><th>E-mail</th><th>Status</th><th>Observação</th></tr>
     {% for c in candidatos %}
     <tr><td>{{ c.nome }}</td><td>{{ c.vaga }}</td><td>{{ c.email or '—' }}</td><td><span class="tag">{{ c.status }}</span></td><td>{{ c.observacao or '—' }}</td></tr>
     {% endfor %}
-  </table>
+  </table></div>
 </div>
 <script src="{{ url_for('static', filename='js/vagas.js') }}"></script>
 {% endblock %}

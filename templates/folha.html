@@ -11,11 +11,11 @@
   <p><small>Desconto de 11% (INSS fictício) e encargos de 28% são valores simplificados, só para demonstração. Não é cálculo oficial de folha.</small></p>
 </div>
 <div class="card">
-  <table>
+  <div class="tabela"><table>
     <tr><th>Funcionário</th><th>Cargo</th><th>Departamento</th><th>Bruto</th><th>Desconto (11%)</th><th>Líquido</th></tr>
     {% for f in folha %}
     <tr><td>{{ f.nome }}</td><td>{{ f.cargo or '—' }}</td><td>{{ f.departamento or '—' }}</td><td>R$ {{ '%.2f'|format(f.salario) }}</td><td>R$ {{ '%.2f'|format(f.desconto) }}</td><td>R$ {{ '%.2f'|format(f.liquido) }}</td></tr>
     {% endfor %}
-  </table>
+  </table></div>
 </div>
 {% endblock %}

@@ -11,3 +11,26 @@ input,select,textarea{width:100%;padding:10px;margin:6px 0 12px;border:1px solid
 .login-wrap{max-width:420px;margin:60px auto}.logo{font-size:28px;font-weight:bold}
 .tag{display:inline-block;background:#dbeafe;color:#0f2a5c;border-radius:20px;padding:2px 10px;font-size:12px}
 .erro{color:#b00020}.centro{text-align:center}
+
+/* Responsivo — mobile */
+body{overflow-x:hidden}
+.tabela{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabela table{min-width:560px}
+@media(max-width:768px){
+.topo{padding:12px 16px}
+.topo nav{margin-top:8px}
+.topo nav a{display:inline-block;padding:10px 8px;min-height:44px}
+.container{margin:16px auto}
+.card{padding:16px}
+th,td{padding:8px;white-space:nowrap}
+.btn{min-height:44px;padding:12px 16px}
+input,select,textarea{padding:12px;font-size:16px}
+.login-wrap{margin:32px auto}
+.grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.metrica b{font-size:24px}
+}
+@media(max-width:480px){
+.logo{font-size:22px}
+.card{padding:14px}
+h1{font-size:20px}
+}
